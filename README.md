@@ -91,7 +91,7 @@ graph TB
 
     RT --- DB
     CR -->|"10분마다<br/>2시간 지난 행 삭제"| DB
-    EF -->|"5분마다<br/>고아 파일 삭제"| ST
+    EF -->|"10분마다<br/>고아 파일 삭제"| ST
     EF -.->|"행 존재 확인"| DB
 
     CDN -.-> M
@@ -169,7 +169,7 @@ flowchart TD
     GONE -->|"Realtime DELETE"| SCREEN["프로젝터 화면에서 제거"]
     GONE --> ORPHAN["Storage 파일만 남음<br/>(고아 파일)"]
 
-    ORPHAN -->|"5분마다"| EF["Edge Function<br/>cleanup-orphan-images"]
+    ORPHAN -->|"10분마다"| EF["Edge Function<br/>cleanup-orphan-images"]
     EF --> DONE(["완전 삭제"])
 
     style GONE fill:#3b6fd4,color:#fff
